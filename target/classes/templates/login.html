@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Login')}"></head>
+<body class="min-vh-100 d-flex align-items-center">
+<main class="container">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-7 col-lg-5 col-xl-4">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <div class="text-center mb-4">
+                        <i class="bi bi-clock-history display-5 text-primary"></i>
+                        <h1 class="h3 mt-3 mb-1">Trabajo_Springboot</h1>
+                        <p class="text-secondary mb-0">Acceso corporativo</p>
+                    </div>
+
+                    <div th:if="${param.error}" class="alert alert-danger" role="alert">
+                        Email o contraseña incorrectos, o usuario desactivado.
+                    </div>
+                    <div th:if="${param.logout}" class="alert alert-success" role="alert">
+                        Sesion cerrada correctamente.
+                    </div>
+
+                    <form th:action="@{/login}" method="post" class="vstack gap-3">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                        <div>
+                            <label for="email" class="form-label">Email</label>
+                            <input id="email" name="email" type="email" class="form-control" autocomplete="username" required autofocus>
+                        </div>
+                        <div>
+                            <label for="password" class="form-label">Contraseña</label>
+                            <input id="password" name="password" type="password" class="form-control" autocomplete="current-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-box-arrow-in-right me-1"></i>
+                            Entrar
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

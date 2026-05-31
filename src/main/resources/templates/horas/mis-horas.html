@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mis horas')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<main class="container app-shell py-4">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <div class="d-flex flex-column flex-md-row justify-content-between gap-3 align-items-md-center mb-4">
+        <div>
+            <h1 class="h3 mb-1">Mis horas</h1>
+            <p class="text-secondary mb-0" th:text="${usuario.nombre + ' ' + usuario.apellidos}">Usuario</p>
+        </div>
+        <a class="btn btn-primary" th:href="@{/mis-horas/nuevo}">
+            <i class="bi bi-plus-circle me-1"></i>
+            Nuevo registro
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                <tr>
+                    <th>Semana</th>
+                    <th>Total horas</th>
+                    <th>Estado</th>
+                    <th>Actualizado</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="registro : ${registros}">
+                    <td>
+                        <div class="fw-semibold">
+                            <span th:text="${#temporals.format(registro.fechaInicioSemana, 'dd/MM/yyyy')}">inicio</span>
+                            -
+                            <span th:text="${#temporals.format(registro.fechaFinSemana, 'dd/MM/yyyy')}">fin</span>
+                        </div>
+                        <div class="small text-secondary text-truncate" style="max-width: 360px;"
+                             th:text="${registro.descripcion}">descripcion</div>
+                    </td>
+                    <td class="fw-semibold" th:text="${registro.totalHoras}">0.00</td>
+                    <td><span th:replace="~{fragments/layout :: estadoBadge(${registro.estado})}"></span></td>
+                    <td th:text="${#temporals.format(registro.fechaActualizacion, 'dd/MM/yyyy HH:mm')}">fecha</td>
+                    <td class="text-end">
+                        <div class="d-inline-flex flex-wrap justify-content-end gap-2">
+                            <a th:if="${registro.estado.name() == 'BORRADOR' or registro.estado.name() == 'RECHAZADO'}"
+                               class="btn btn-outline-primary btn-sm"
+                               th:href="@{/mis-horas/editar/{id}(id=${registro.id})}">
+                                <i class="bi bi-pencil-square"></i>
+                                Editar
+                            </a>
+                            <form th:if="${registro.estado.name() == 'BORRADOR' or registro.estado.name() == 'RECHAZADO'}"
+                                  th:action="@{/mis-horas/enviar/{id}(id=${registro.id})}" method="post" class="m-0">
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                                <button type="submit" class="btn btn-outline-success btn-sm">
+                                    <i class="bi bi-send"></i>
+                                    Enviar
+                                </button>
+                            </form>
+                            <form th:if="${registro.estado.name() == 'BORRADOR'}"
+                                  th:action="@{/mis-horas/eliminar/{id}(id=${registro.id})}" method="post" class="m-0">
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                                <button type="submit" class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-trash"></i>
+                                    Eliminar
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(registros)}">
+                    <td colspan="5" class="text-center text-secondary py-4">No hay registros de horas.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+<script th:replace="~{fragments/layout :: scripts}"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+:root {
+    --app-bg: #f5f7fb;
+    --app-border: #dfe4ee;
+    --app-ink: #1d2433;
+}
+
+body {
+    background: var(--app-bg);
+    color: var(--app-ink);
+}
+
+.app-shell {
+    max-width: 1180px;
+}
+
+.card,
+.modal-content {
+    border-radius: 8px;
+    border-color: var(--app-border);
+}
+
+.table thead th {
+    background: #eef2f7;
+    color: #39465c;
+    font-weight: 700;
+}
+
+.btn {
+    border-radius: 6px;
+}
+
+.form-control,
+.form-select {
+    border-radius: 6px;
+}
+
+.day-row {
+    border: 1px solid var(--app-border);
+    border-radius: 8px;
+    padding: 1rem;
+    background: #fff;
+}
+
+.text-tight {
+    line-height: 1.2;
+}
+
+.navbar-brand {
+    letter-spacing: 0;
+}
